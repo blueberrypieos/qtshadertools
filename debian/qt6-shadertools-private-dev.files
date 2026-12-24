@@ -1,0 +1,3 @@
+usr/include/qt6/QtShaderTools/6.12.1
+usr/lib/cmake/Qt6ShaderToolsPrivate
+usr/lib/qt6/mkspecs/modules/qt_lib_shadertools_private.pri

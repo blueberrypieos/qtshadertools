@@ -1,0 +1,3 @@
+# Notices of files that the source package does not hold. debian/copyright has the terms of the files that it holds.
+src/3rdparty/glslang/COPYRIGHT.txt
+src/3rdparty/glslang/LICENSE.txt

@@ -1,0 +1,42 @@
+Source: qtshadertools
+Section: community/libs
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.5), pietoolchain-sdk (>= 0.3.6),
+ cmake:native (>= 3.25), ninja-build:native, pkgconf:native,
+ qt6-host-abi (= 6.12.1), qt6-base-private-dev (>= 6.12.1+ds1-1),
+ qt6-base-private-dev (<< 6.12.2~)
+Standards-Version: 4.7.4
+Homepage: https://www.qt.io/
+Vcs-Git: https://github.com/blueberrypieos/qtshadertools.git -b blueberry-pie-os/latest
+Vcs-Browser: https://github.com/blueberrypieos/qtshadertools
+Rules-Requires-Root: no
+
+Package: libqt6shadertools6
+Architecture: darwin-arm64
+Provides: qt6-shadertools-private-abi (= 6.12.1)
+Depends: libqt6core6 (>= 6.12.1+ds1-1), libqt6gui6 (>= 6.12.1+ds1-1),
+ qt6-base-private-abi (= 6.12.1), libcxx (>= 0-3), libsystem (>= 1356-3)
+Description: Qt 6 shader library
+ The ShaderTools library of Qt. It compiles GLSL shaders to SPIR-V at run
+ time and translates them for other graphics interfaces.
+
+Package: qt6-shadertools-private-dev
+Section: community/libdevel
+Architecture: darwin-arm64
+Depends: qt6-shadertools-dev (= ${binary:Version}),
+ qt6-shadertools-private-abi (= 6.12.1),
+ qt6-base-private-dev (>= 6.12.1+ds1-1)
+Description: Qt 6 shader library: private development files
+ Headers and CMake files of the private interfaces of ShaderTools, with the
+ header rhi/qshaderbaker.h. They build other Qt modules. A program that uses
+ them depends on qt6-shadertools-private-abi with the same Qt version.
+
+Package: qt6-shadertools-dev
+Section: community/libdevel
+Architecture: darwin-arm64
+Depends: libqt6shadertools6 (= ${binary:Version}),
+ qt6-base-dev (>= 6.12.1+ds1-1)
+Description: Qt 6 shader library: development files
+ Headers, CMake files, pkg-config files and qmake files of ShaderTools. The
+ program qsb is in the package qt6-host for the build machine.

@@ -1,0 +1,67 @@
+Description: Convert small floating-point constants with SmallFloat
+ debian/src/glslang/SPIRV/smallFloat.h converts a binary32 value to the 16-bit
+ and 8-bit formats and rounds toward zero. A denormal binary32 value becomes
+ zero with the same sign. A NaN stays a NaN.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-24
+---
+--- a/src/3rdparty/glslang/SPIRV/SpvBuilder.cpp
++++ b/src/3rdparty/glslang/SPIRV/SpvBuilder.cpp
+@@ -33,6 +33,8 @@
+ // LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ // ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ // POSSIBILITY OF SUCH DAMAGE.
++//
++// Modified 2026-12-24: converts constants with SmallFloat.
+ 
+ //
+ // Helper for making SPIR-V IR.  Generally, this is documented in the header
+@@ -47,7 +49,7 @@
+ 
+ #include "SpvBuilder.h"
+ #include "spvUtil.h"
+-#include "hex_float.h"
++#include "../../../../debian/src/glslang/SPIRV/smallFloat.h"
+ 
+ #ifndef _WIN32
+     #include <cstdio>
+@@ -2046,11 +2048,7 @@
+     Op opcode = specConstant ? Op::OpSpecConstant : Op::OpConstant;
+     Id typeId = makeFloatType(16);
+ 
+-    spvutils::HexFloat<spvutils::FloatProxy<float>> fVal(f16);
+-    spvutils::HexFloat<spvutils::FloatProxy<spvutils::Float16>> f16Val(0);
+-    fVal.castTo(f16Val, spvutils::kRoundToZero);
+-
+-    unsigned value = f16Val.value().getAsFloat().get_value();
++    unsigned value = SmallFloat<5, 10>::fromFloat(f16);
+ 
+     // See if we already made it. Applies only to regular constants, because specialization constants
+     // must remain distinct for the purpose of applying a SpecId decoration.
+@@ -2113,11 +2111,7 @@
+     Op opcode = specConstant ? Op::OpSpecConstant : Op::OpConstant;
+     Id typeId = makeFloatE5M2Type();
+ 
+-    spvutils::HexFloat<spvutils::FloatProxy<float>> fVal(fe5m2);
+-    spvutils::HexFloat<spvutils::FloatProxy<spvutils::FloatE5M2>> fe5m2Val(0);
+-    fVal.castTo(fe5m2Val, spvutils::kRoundToZero);
+-
+-    unsigned value = fe5m2Val.value().getAsFloat().get_value();
++    unsigned value = SmallFloat<5, 2>::fromFloat(fe5m2);
+ 
+     // See if we already made it. Applies only to regular constants, because specialization constants
+     // must remain distinct for the purpose of applying a SpecId decoration.
+@@ -2145,11 +2139,7 @@
+     Op opcode = specConstant ? Op::OpSpecConstant : Op::OpConstant;
+     Id typeId = makeFloatE4M3Type();
+ 
+-    spvutils::HexFloat<spvutils::FloatProxy<float>> fVal(fe4m3);
+-    spvutils::HexFloat<spvutils::FloatProxy<spvutils::FloatE4M3>> fe4m3Val(0);
+-    fVal.castTo(fe4m3Val, spvutils::kRoundToZero);
+-
+-    unsigned value = fe4m3Val.value().getAsFloat().get_value();
++    unsigned value = SmallFloat<4, 3, SmallFloatSpecials::NaN>::fromFloat(fe4m3);
+ 
+     // See if we already made it. Applies only to regular constants, because specialization constants
+     // must remain distinct for the purpose of applying a SpecId decoration.

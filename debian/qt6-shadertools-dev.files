@@ -1,0 +1,8 @@
+usr/include
+usr/lib/cmake
+usr/lib/libQt6*[a-zA-Z].dylib
+usr/lib/libQt6*.prl
+usr/lib/pkgconfig
+usr/lib/qt6/metatypes
+usr/lib/qt6/mkspecs
+usr/lib/qt6/modules

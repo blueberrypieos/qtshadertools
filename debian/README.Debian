@@ -1,0 +1,19 @@
+Qt Shader Tools for PIE
+=======================
+
+The ShaderTools library is distributed under version 3 of the GNU Lesser
+General Public License. It includes two libraries of the Khronos Group:
+
+- glslang 16.3.0 compiles GLSL to SPIR-V. It is under BSD licences with three
+  clauses, the MIT licence of the Khronos Group and a licence of NVIDIA. Its
+  parser is output of GNU Bison, under version 3 or later of the GNU General
+  Public License with the Bison exception. The exception allows a larger work
+  under other terms. Qt's copy calls itself version 13.0.0.
+- SPIRV-Cross, commit 1a6169566c73, translates SPIR-V to GLSL, HLSL and MSL.
+  It is under the Apache License 2.0 or the MIT licence. This package uses it
+  under the MIT licence.
+
+debian/src/glslang/SPIRV/smallFloat.h converts small floating-point
+constants. It is under the BSD licence with two clauses.
+
+The file copyright beside this one has the terms of every source file.
